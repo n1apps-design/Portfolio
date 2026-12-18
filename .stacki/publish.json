@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "defaultTarget": "all",
+  "githubAccount": "n1apps-design",
+  "hosting": {
+    "provider": "netlify",
+    "siteId": "a1adafb7-f740-4aae-9447-d87ef4f3f44b"
+  },
+  "buildScript": "build",
+  "beforePublish": [],
+  "afterPublish": []
+}
