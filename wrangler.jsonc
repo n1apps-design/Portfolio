@@ -1,0 +1,8 @@
+// Cloudflare Workers settings Stacki wrote when this site was added as a Worker. Edit freely.
+{
+  "name": "portfolio",
+  "compatibility_date": "2026-12-18",
+  "assets": {
+    "directory": "./dist"
+  }
+}

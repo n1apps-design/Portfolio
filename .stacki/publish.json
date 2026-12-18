@@ -3,8 +3,9 @@
   "defaultTarget": "all",
   "githubAccount": "n1apps-design",
   "hosting": {
-    "provider": "netlify",
-    "siteId": "a1adafb7-f740-4aae-9447-d87ef4f3f44b"
+    "provider": "cloudflare-workers",
+    "accountId": "357daf784f377665921d393a0e3f0603",
+    "project": "portfolio"
   },
   "buildScript": "build",
   "beforePublish": [],
