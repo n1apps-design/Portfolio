@@ -1,0 +1,46 @@
+---
+/* Every page uses this layout: <head>, the floating header, the contact pop-up and the site scripts. */
+import '../styles/global.css';
+import FloatingHeader from '../components/FloatingHeader.astro';
+import ContactPopup from '../components/ContactPopup.astro';
+import site from '../data/site.json';
+
+interface Props {
+  title: string;
+  description?: string;
+  /** Extra classes for <body>. "home" = homepage header behaviour, "no-header" = hide the floating header. */
+  bodyClass?: string;
+  image?: string;
+}
+
+const { title, description = site.description, bodyClass = '', image = site.portrait } = Astro.props;
+const fullTitle = title === site.name ? title : `${title} – ${site.name}`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL(image, Astro.site);
+const showHeader = !bodyClass.split(' ').includes('no-header');
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/funnel-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@UX_Neusz" />
+    <slot name="head" />
+  </head>
+  <body class={bodyClass}>
+    {showHeader && <FloatingHeader home={bodyClass.split(' ').includes('home')} />}
+    <slot />
+    <ContactPopup />
+  </body>
+</html>

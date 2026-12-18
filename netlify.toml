@@ -1,0 +1,27 @@
+# Netlify: builds the site from this repo on every push to main.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Long cache for fonts and media (file names don't change; add a new file instead of replacing one).
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+[[headers]]
+  for = "/_astro/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+[[headers]]
+  for = "/media/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"
+
+# Old WordPress address of the portfolio listing
+[[redirects]]
+  from = "/portfolio/"
+  to = "/"
+  status = 301

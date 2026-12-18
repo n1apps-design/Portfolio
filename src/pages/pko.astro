@@ -1,0 +1,317 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="PKO" bodyClass="no-header">
+  <div class="page page-1043">
+  <div>
+    <div class="html-e4f5a6b html-widget">
+      <style is:global>
+  /* Hide every header on this page (theme header + floating header snippet) */
+  body .site-header, body header.elementor-location-header, body .elementor-location-header,
+  body #site-header, body .fh-root, body .floating-header, body [data-floating-header] { display: none !important; }
+  html, body { background: #fff !important; }
+
+  .pko {
+    --ink: #111111;
+    --text: #494C53;
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+    min-height: 100vh; min-height: 100svh;
+    display: grid; place-items: center;
+    padding: 64px 16px; box-sizing: border-box;
+    background: #fff;
+    font-family: "Funnel Display", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .pko *, .pko *::before, .pko *::after { box-sizing: border-box; }
+  .pko-stage { width: 100%; max-width: 426px; display: grid; }
+  .pko-step { grid-area: 1 / 1; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+  .pko-step[hidden] { display: none; }
+
+  /* Every animated piece shares one keyframe set; --i staggers them */
+  .pko-a { animation: pko-in 520ms var(--ease-out) both; animation-delay: calc(var(--i, 0) * 60ms + var(--d, 0ms)); }
+  .pko-out .pko-a { animation: pko-out 260ms var(--ease-in-out) both; animation-delay: calc(var(--i, 0) * 35ms); }
+  @keyframes pko-in { from { opacity: 0; transform: translateY(14px); filter: blur(4px); } to { opacity: 1; transform: none; filter: blur(0); } }
+  @keyframes pko-out { from { opacity: 1; transform: none; filter: blur(0); } to { opacity: 0; transform: translateY(-18px); filter: blur(4px); } }
+
+  .pko-avatar { width: 156px; height: 156px; border-radius: 50%; overflow: hidden; background: #e7e7e7; margin: 0; }
+  .pko-avatar img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .pko-avatar.pko-a { animation-name: pko-avatar-in; animation-duration: 700ms; }
+  @keyframes pko-avatar-in { from { opacity: 0; transform: scale(0.92); filter: blur(6px); } to { opacity: 1; transform: none; filter: blur(0); } }
+
+  .pko h1.pko-title { margin: 0; font-family: inherit; font-weight: 700; font-size: 32px; line-height: 1.25; letter-spacing: 0; color: #000; }
+  .pko p { margin: 0; font-family: inherit; font-weight: 400; font-size: 18px; line-height: 28px; color: var(--text); }
+  .pko-lead { max-width: 402px; }
+  .pko-hl { color: var(--ink); font-weight: 500; padding: 0 1px; border-radius: 2px; background: linear-gradient(transparent 62%, rgba(17,17,17,0.07) 62%); }
+
+  /* Automarket pill: white glass chip sitting in the text line */
+  .pko-pill {
+    display: inline-flex; align-items: center; vertical-align: middle;
+    height: 25px; padding: 4px 8px 2px; margin: 0 2px; border-radius: 25px;
+    background: rgba(255,255,255,0.72);
+    box-shadow: inset 0 0 0 1px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.06), 0 4px 12px -4px rgba(0,0,0,0.12);
+    -webkit-backdrop-filter: blur(10px) saturate(1.4); backdrop-filter: blur(10px) saturate(1.4);
+    position: relative; overflow: hidden; transform: translateY(-1px);
+  }
+  .pko-pill img { display: block; height: 15px; width: auto; }
+  .pko-pill::after { /* one light sweep after the text lands */
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(105deg, transparent 30%, rgba(255,255,255,0.9) 50%, transparent 70%);
+    transform: translateX(-120%); animation: pko-sweep 900ms var(--ease-out) 900ms 1 both;
+  }
+  @keyframes pko-sweep { to { transform: translateX(120%); } }
+
+  .pko-btn {
+    appearance: none; border: 0; cursor: pointer; text-decoration: none !important;
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    min-height: 47px; padding: 12px 36px; border-radius: 50px;
+    background: var(--ink); color: #fff !important;
+    font-family: inherit; font-weight: 700; font-size: 18px; line-height: 23px;
+    transition: transform 160ms var(--ease-out), background-color 200ms ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .pko-btn:active { transform: scale(0.97); }
+  .pko-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  .pko-btn svg { transition: transform 200ms var(--ease-out); }
+  .pko-btn--wide { width: 100%; }
+  @media (hover: hover) and (pointer: fine) {
+    .pko-btn:hover { background: #2a2a2a; }
+    .pko-btn:hover svg { transform: translateX(3px); }
+  }
+
+  /* App icon cloud (after Bencho "Radial pop-out") */
+  .pko-cloud { position: relative; width: 151px; height: 165px; margin-bottom: 9px; cursor: pointer; touch-action: manipulation; z-index: 2; }
+  .pko-cloud:focus-visible { outline: 2px solid var(--ink); outline-offset: 8px; border-radius: 12px; }
+  /* Open, the hover area is the whole ring, so the pointer can reach an outer icon without closing it */
+  .pko-cloud.is-open::before { content: ""; position: absolute; inset: -60px -90px -20px -80px; }
+  .pko-icon { position: absolute; display: block; will-change: transform; transform-origin: center; }
+  .pko-icon svg { display: block; width: 100%; height: 100%; filter: drop-shadow(0 2px 6px rgba(0,0,0,0.10)); }
+
+  @media (max-width: 480px) {
+    .pko { place-items: start center; padding-top: 56px; }
+    .pko h1.pko-title { font-size: 28px; }
+    .pko p { font-size: 17px; line-height: 26px; }
+    .pko-btn { font-size: 17px; padding: 12px 28px; }
+    .pko-step:first-child .pko-btn { width: 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pko-a, .pko-out .pko-a, .pko-avatar.pko-a { animation-duration: 1ms !important; animation-delay: 0ms !important; }
+    .pko-pill::after { display: none; }
+  }
+</style>
+      <main class="pko" id="pko">
+        <div class="pko-stage">
+          <section class="pko-step" id="pko-step-1" aria-labelledby="pko-title">
+            <figure class="pko-avatar pko-a" style="--i:0">
+              <img decoding="async" src="/media/2026/11/pko-avatar-ireneusz.jpg" alt="Ireneusz Wołochowicz" width="156" height="156" />
+            </figure>
+            <h1 class="pko-title pko-a" id="pko-title" style="--i:1">
+              Cześć,
+              <br />
+              jestem Ireneusz
+            </h1>
+            <p class="pko-lead pko-a" style="--i:2">
+              Chciałbym dołączyć do zespołu, który sprawi, że
+              <span class="pko-pill">
+                <img decoding="async" src="/media/2026/11/pko-automarket-logo.png" alt="Automarket" width="104" height="15" />
+              </span>
+              będzie najlepszym serwisem na rynku i wzorem dla innych.
+            </p>
+            <button type="button" class="pko-btn pko-a" style="--i:3" id="pko-next">Dlaczego jestem właściwą osobą?</button>
+          </section>
+          <section class="pko-step" id="pko-step-2" hidden aria-label="Dlaczego ja">
+            <div class="pko-cloud pko-a" style="--i:0" id="pko-cloud" tabindex="0" role="button" aria-label="Narzędzia, z których korzystam" aria-expanded="false">
+              <span class="pko-icon" data-x="15" data-y="17" data-s="47" data-ring="-150" title="Adobe XD">
+                <svg viewBox="0 0 47 47" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="46.9673" height="46.9673" rx="8" fill="#470137"></rect>
+                  <path d="M24.6969 12.6224L18.8259 22.3094L25.088 32.5835C25.1273 32.6617 25.1467 32.7402 25.1273 32.8184C25.1078 32.8965 25.0293 32.8378 24.9119 32.8576H20.4305C20.1175 32.8576 19.9022 32.8378 19.7653 32.6422C19.3543 31.8203 18.9235 31.0178 18.5126 30.1959C18.1016 29.3938 17.6518 28.5719 17.1821 27.7301C16.7124 26.8887 16.2427 26.0474 15.7731 25.1862H15.7338C15.3228 26.0276 14.8726 26.8693 14.4228 27.7107C13.9755 28.5438 13.5319 29.3788 13.0919 30.2157C12.6417 31.0376 12.1918 31.879 11.7416 32.6815C11.6634 32.8771 11.5067 32.8965 11.2914 32.8965H6.98614C6.90798 32.8965 6.84927 32.9358 6.84927 32.8378C6.84051 32.8012 6.83944 32.7632 6.84613 32.7262C6.85283 32.6892 6.86714 32.654 6.88816 32.6228L12.9745 22.6422L7.04485 12.603C6.98614 12.5244 6.96669 12.4463 7.00558 12.407C7.04484 12.3483 7.123 12.3289 7.20153 12.3289H11.6436C11.7416 12.3289 11.8395 12.3483 11.9177 12.3681C11.9959 12.407 12.0546 12.4657 12.1133 12.5443C12.4854 13.3856 12.9158 14.227 13.366 15.0688C13.8357 15.9101 14.2855 16.7321 14.775 17.554C15.2447 18.3759 15.6751 19.1978 16.0861 20.0392H16.1253C16.5363 19.1784 16.9667 18.3367 17.3971 17.5147C17.8279 16.6928 18.2777 15.8709 18.728 15.0489C19.1782 14.227 19.6086 13.3856 20.039 12.5832C20.0588 12.505 20.0977 12.4268 20.1564 12.3876C20.235 12.3483 20.3131 12.3289 20.4111 12.3483H24.5402C24.5633 12.3431 24.5873 12.3426 24.6107 12.3467C24.634 12.3507 24.6564 12.3594 24.6764 12.3722C24.6964 12.3849 24.7137 12.4015 24.7273 12.421C24.7409 12.4404 24.7505 12.4624 24.7556 12.4855C24.775 12.505 24.7358 12.5832 24.6969 12.6224ZM33.7381 33.2686C32.2898 33.288 30.8415 32.9945 29.5305 32.388C28.2976 31.8203 27.2801 30.881 26.5756 29.7262C25.8512 28.5326 25.499 27.0454 25.499 25.2643C25.4795 23.8164 25.8512 22.3876 26.5756 21.1352C27.319 19.8631 28.3955 18.8063 29.6871 18.1018C31.0569 17.3386 32.7008 16.9669 34.6382 16.9669C34.7361 16.9669 34.873 16.9669 35.0491 16.9863C35.2252 17.0062 35.4208 17.0062 35.6557 17.0256V10.8417C35.6557 10.7045 35.7144 10.6263 35.8516 10.6263H39.824C39.922 10.6069 40.0001 10.685 40.02 10.7632V29.4327C40.02 29.7849 40.0394 30.1765 40.0588 30.6069C40.0981 31.0178 40.1176 31.4094 40.1374 31.7422C40.1374 31.879 40.0787 31.9964 39.9414 32.0552C38.9164 32.4859 37.8466 32.801 36.7517 32.9945C35.7536 33.1706 34.7556 33.2686 33.7381 33.2686ZM35.6557 29.3545V20.7437C35.4795 20.7048 35.3034 20.6656 35.1273 20.6461C34.9127 20.6232 34.6972 20.6101 34.4815 20.6069C33.7183 20.6069 32.955 20.7635 32.2703 21.1158C31.6015 21.4489 31.0289 21.9473 30.6067 22.5637C30.1763 23.1901 29.9609 24.0314 29.9609 25.0493C29.9439 25.7361 30.0568 26.42 30.2937 27.0649C30.4893 27.5933 30.7828 28.0629 31.1743 28.4544C31.5516 28.8145 32.0071 29.0824 32.5052 29.2371C33.0336 29.4132 33.5814 29.4914 34.1292 29.4914C34.4228 29.4914 34.6969 29.4719 34.9511 29.4525C35.2058 29.4719 35.4208 29.4327 35.6557 29.3545Z" fill="#FF61F6"></path>
+                </svg>
+              </span>
+              <span class="pko-icon" data-x="86" data-y="0" data-s="49" data-ring="-78" title="Adobe Photoshop">
+                <svg viewBox="0 0 49 49" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="48.846" height="48.846" rx="6" fill="#001E36"></rect>
+                  <path d="M17.5032 12.7202C16.8926 12.7202 16.282 12.7202 15.6512 12.7408C15.02 12.761 14.4297 12.761 13.8802 12.7817C13.3306 12.8019 12.822 12.8019 12.3335 12.8221C11.8653 12.8423 11.5398 12.8423 11.1936 12.8423C11.0513 12.8423 10.9902 12.9236 10.9902 13.0663V34.0091C10.9902 34.1922 11.0715 34.2739 11.2345 34.2739H15.183C15.3253 34.2533 15.4272 34.1312 15.4066 33.9888V27.4557C15.7932 27.4557 16.0782 27.4557 16.282 27.4759C16.4854 27.4961 16.8109 27.4961 17.2994 27.4961C18.9685 27.4961 20.495 27.313 21.8787 26.8043C23.2017 26.3158 24.3416 25.461 25.1556 24.3211C25.9696 23.1817 26.3767 21.7365 26.3767 19.9861C26.3767 19.0702 26.2142 18.1952 25.9089 17.3404C25.5856 16.4694 25.0788 15.6781 24.4229 15.0202C23.6489 14.2683 22.7173 13.6981 21.6955 13.351C20.5557 12.9236 19.1719 12.7202 17.5032 12.7202ZM17.9573 16.729C18.6823 16.7428 19.3883 16.8695 20.047 17.1366C20.6373 17.3606 21.1258 17.7678 21.4719 18.2967C21.7969 18.8439 21.9593 19.4724 21.9401 20.1086C21.9401 21.0038 21.7364 21.6961 21.309 22.2047C20.8609 22.7134 20.2912 23.1004 19.6402 23.2836C18.8869 23.5278 18.0931 23.6495 17.2994 23.6495H16.2206C15.9763 23.6495 15.7123 23.6293 15.4272 23.6091V16.7706C15.5695 16.75 15.8546 16.7298 16.2618 16.7504C16.6484 16.7298 17.1162 16.7298 17.6455 16.7298C17.7497 16.7271 17.8539 16.7267 17.9573 16.729ZM35.0267 17.7681C33.5815 17.7681 32.3806 17.9918 31.4243 18.4802C30.5493 18.8874 29.796 19.5384 29.2873 20.3524C28.8396 21.1057 28.595 21.9399 28.595 22.8153C28.5776 23.5353 28.7384 24.2485 29.0633 24.8913C29.444 25.5757 29.9725 26.1666 30.6103 26.6211C31.5057 27.2334 32.4772 27.726 33.5002 28.0865C34.4974 28.4731 35.169 28.7783 35.4949 29.0428C35.8204 29.3076 35.9834 29.5721 35.9834 29.8572C35.9834 30.2235 35.7594 30.5696 35.4339 30.712C35.0675 30.8951 34.518 30.997 33.7445 30.997C32.9305 30.997 32.1161 30.8951 31.3426 30.6917C30.4545 30.4932 29.603 30.1567 28.819 29.6946C28.758 29.6538 28.6969 29.6335 28.6359 29.6744C28.5748 29.7148 28.5546 29.7961 28.5546 29.8572V33.3985C28.5344 33.5614 28.6359 33.7038 28.7786 33.7851C29.4386 34.0934 30.1367 34.3125 30.8545 34.4365C31.7704 34.6196 32.6859 34.7009 33.622 34.7009C35.0874 34.7009 36.3089 34.4773 37.306 34.0499C38.2219 33.6836 39.0156 33.0528 39.5854 32.2384C40.1188 31.4377 40.3956 30.4936 40.3791 29.5316C40.399 28.805 40.2383 28.0847 39.9113 27.4355C39.5243 26.7432 38.9748 26.1735 38.3032 25.7461C37.3206 25.1291 36.2686 24.6303 35.169 24.2601C34.6779 24.0569 34.1958 23.8329 33.7239 23.5885C33.4594 23.4461 33.2152 23.2629 33.032 23.0389C32.9099 22.876 32.8286 22.6932 32.8286 22.51C32.8286 22.3269 32.8897 22.1235 32.9912 21.9605C33.1339 21.7571 33.3575 21.6144 33.622 21.5533C34.0089 21.4518 34.4363 21.3904 34.8431 21.4106C35.6166 21.4106 36.3696 21.5125 37.1229 21.6754C37.8151 21.8178 38.4661 22.0418 39.0767 22.3677C39.158 22.4081 39.2599 22.4081 39.443 22.3677C39.4749 22.3442 39.5008 22.3135 39.5185 22.2781C39.5362 22.2426 39.5453 22.2035 39.5449 22.1639V18.8466C39.5449 18.7649 39.5243 18.6836 39.5041 18.6023C39.4633 18.5211 39.382 18.4394 39.3007 18.4192C38.7394 18.1896 38.1512 18.0323 37.5503 17.9509C36.7146 17.8292 35.8712 17.7684 35.0267 17.7681Z" fill="#31A8FF"></path>
+                </svg>
+              </span>
+              <span class="pko-icon" data-x="0" data-y="81" data-s="53" data-ring="138" title="Claude">
+                <svg viewBox="0 0 53 53" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="52.6034" height="52.6034" rx="8" fill="#D97757"></rect>
+                  <path d="M20.2307 29.598L24.1618 27.3921L24.2277 27.1998L24.1618 27.0936H23.9696L23.3118 27.0531L21.0655 26.9923L19.1176 26.9114L17.2304 26.8103L16.7548 26.709L16.3096 26.1222L16.3551 25.8287L16.7548 25.5605L17.3265 25.6112L18.5914 25.6972L20.4887 25.8287L21.8648 25.9097L23.9038 26.1222H24.2277L24.2732 25.9906L24.1618 25.9097L24.0758 25.8287L22.1128 24.4981L19.9878 23.0915L18.8748 22.282L18.2727 21.8722L17.9692 21.4877L17.8377 20.6478L18.3841 20.0458L19.1177 20.0963L19.3048 20.1469L20.0486 20.7186L21.6372 21.9481L23.7117 23.4761L24.0152 23.729L24.1367 23.643L24.1518 23.5823L24.0152 23.3546L22.8869 21.3157L21.6827 19.2413L21.1465 18.3813L21.0048 17.8651C20.9542 17.6526 20.9188 17.4756 20.9188 17.258L21.5412 16.413L21.8851 16.3018L22.7148 16.4131L23.064 16.7166L23.58 17.8955L24.4148 19.7523L25.7101 22.277L26.0895 23.0258L26.2919 23.7189L26.3677 23.9314H26.4993V23.81L26.6056 22.3883L26.8029 20.6428L26.9952 18.3963L27.0609 17.7639L27.3746 17.005L27.9969 16.5952L28.4826 16.8279L28.8823 17.3996L28.8267 17.769L28.5889 19.3121L28.1234 21.7305L27.8198 23.3496H27.9969L28.1993 23.1472L29.0189 22.0594L30.3951 20.3392L31.0022 19.6562L31.7106 18.9023L32.1659 18.5431H33.026L33.6585 19.4842L33.3752 20.4556L32.4897 21.5788L31.7561 22.5299L30.7037 23.9466L30.046 25.0799L30.1067 25.171L30.2636 25.1558L32.6415 24.6499L33.9266 24.4171L35.4596 24.154L36.1527 24.4778L36.2286 24.8067L35.9554 25.4796L34.3162 25.8843L32.3936 26.2688L29.5299 26.9468L29.4945 26.9722L29.535 27.0228L30.8252 27.1442L31.3767 27.1745H32.7275L35.2421 27.3618L35.8997 27.7968L36.2944 28.3281L36.2286 28.7328L35.2167 29.2489L33.8507 28.9251L30.6632 28.1662L29.5704 27.8929H29.4186V27.984L30.3293 28.8745L31.9989 30.3822L34.0885 32.325L34.1947 32.8057L33.9266 33.1852L33.6432 33.1447L31.8067 31.7634L31.0983 31.1411L29.4945 29.7903H29.3882V29.9319L29.7576 30.4733L31.7106 33.4078L31.8117 34.3083L31.6701 34.6018L31.1642 34.7788L30.6076 34.6777L29.4642 33.0738L28.2853 31.2676L27.3342 29.6486L27.2177 29.7144L26.6561 35.7604L26.3931 36.069L25.7859 36.3018L25.28 35.9173L25.0118 35.2949L25.28 34.0655L25.6038 32.4617L25.8669 31.1867L26.1047 29.603L26.2463 29.0768L26.2362 29.0414L26.1198 29.0566L24.9258 30.6959L23.1095 33.1498L21.6726 34.6878L21.3286 34.8244L20.7316 34.5158L20.7872 33.9643L21.1212 33.4735L23.1095 30.9438L24.3086 29.3754L25.0827 28.4698L25.0776 28.3382H25.0321L19.75 31.7685L18.8089 31.8899L18.4042 31.5104L18.4548 30.8882L18.6471 30.6858L20.2357 29.5929L20.2307 29.598Z" fill="white"></path>
+                </svg>
+              </span>
+              <span class="pko-icon" data-x="39" data-y="113" data-s="53" data-ring="66" title="OpenBot">
+                <svg viewBox="0 0 53 53" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="52.6034" height="52.6034" rx="6" fill="white"></rect>
+                  <path d="M39.1351 3.80176H13.4684C8.40581 3.80176 4.30176 7.99909 4.30176 13.1768V39.4268C4.30176 44.6044 8.40581 48.8018 13.4684 48.8018H39.1351C44.1977 48.8018 48.3018 44.6044 48.3018 39.4268V13.1768C48.3018 7.99909 44.1977 3.80176 39.1351 3.80176Z" fill="#D6ADF2"></path>
+                  <path d="M12.2857 21.3537L16.1613 19.0662L10.9895 24.0593L18.9077 19.3849L10.8887 26.8418L21.0912 20.8155L11.4332 28.6812L22.2058 22.3193L12.0822 29.8418L22.7137 23.5643L12.8998 30.7699L22.996 24.8093L14.3995 31.8349L22.9703 26.7743L17.6867 32.3824L21.5605 30.0949" stroke="#040007" stroke-width="1.10833" stroke-linecap="round" stroke-linejoin="round"></path>
+                  <path d="M31.0045 21.3537L34.8802 19.0662L30.1209 22.8368L36.4917 19.0755L29.657 24.3387L37.885 19.4824L29.5195 25.8199L39.0749 20.1762L29.9082 28.0624L40.58 21.7605L30.504 29.3618L41.2474 23.0168L31.6242 30.7755L41.7149 24.8168L33.4777 31.9962L41.6122 27.1924L35.3367 32.4162L40.9357 29.1105" stroke="#040007" stroke-width="1.10833" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+              </span>
+              <span class="pko-icon" data-x="83" data-y="59" data-s="68" data-ring="-6" title="Adobe Illustrator">
+                <svg viewBox="0 0 68 68" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="67.633" height="67.633" rx="12" fill="#330000"></rect>
+                  <path d="M32.7071 40.3155H22.1923L20.0787 46.9203C20.0259 47.1845 19.8145 47.343 19.5503 47.2902H14.2665C13.9495 47.2902 13.8967 47.1317 13.9495 46.7618L23.0377 20.6597C23.1433 20.3955 23.1962 20.0785 23.3019 19.7086C23.4075 19.1274 23.4604 18.4933 23.4604 17.8593C23.4075 17.7008 23.5661 17.5951 23.6717 17.5423H30.9634C31.1748 17.5423 31.2804 17.6479 31.3333 17.7536L41.6367 46.7618C41.7424 47.0788 41.6367 47.2374 41.3725 47.2374H35.4547C35.2433 47.2902 35.0848 47.1317 34.9791 46.9203L32.7071 40.3155ZM23.8302 34.5562H30.9634C30.8049 33.975 30.5935 33.2352 30.3293 32.5483C30.0652 31.8086 29.801 30.9632 29.5896 30.1178C29.3254 29.2195 29.0612 28.3741 28.797 27.5287C28.5328 26.6304 28.2687 25.8379 28.0573 25.0453C27.8459 24.2527 27.6346 23.513 27.4232 22.8261H27.3704C27.1062 24.0414 26.7892 25.2566 26.4193 26.4719C25.9966 27.8457 25.5739 29.2195 25.0984 30.6461C24.6757 32.0728 24.2529 33.3937 23.8302 34.5562ZM47.9245 22.5619C46.9734 22.6147 46.0751 22.2449 45.4411 21.558C44.807 20.8711 44.4372 19.92 44.49 18.9689C44.4372 18.0178 44.807 17.1196 45.4939 16.4855C46.1808 15.8514 47.0791 15.4816 47.9773 15.4816C49.0869 15.4816 49.9323 15.7986 50.5664 16.4855C51.2005 17.1724 51.5175 18.0706 51.5175 18.9689C51.5703 19.92 51.2005 20.8711 50.5136 21.558C49.8267 22.2449 48.8756 22.6147 47.9245 22.5619ZM44.7542 47.026V25.3095C44.7542 25.0453 44.8599 24.9396 45.1241 24.9396H50.7249C50.9891 24.9396 51.0948 25.0981 51.0948 25.3095V47.026C51.0948 47.343 50.9891 47.5015 50.7249 47.5015H45.1769C44.9127 47.4487 44.7542 47.2902 44.7542 47.026Z" fill="#FF9A00"></path>
+                </svg>
+              </span>
+              <span class="pko-icon" data-x="45" data-y="56" data-s="56" data-ring="null" title="Figma">
+                <svg viewBox="0 0 57 57" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="0.5" y="0.5" width="55.3608" height="55.3608" rx="7.5" fill="white"></rect>
+                  <rect x="0.5" y="0.5" width="55.3608" height="55.3608" rx="7.5" stroke="#D1D5DB"></rect>
+                  <path d="M23.4307 43.1804C26.0527 43.1804 28.1807 40.9404 28.1807 38.1804V33.1804H23.4307C20.8087 33.1804 18.6807 35.4204 18.6807 38.1804C18.6807 40.9404 20.8087 43.1804 23.4307 43.1804Z" fill="#0ACF83"></path>
+                  <path d="M18.6807 28.1804C18.6807 25.4204 20.8087 23.1804 23.4307 23.1804H28.1807V33.1804H23.4307C20.8087 33.1804 18.6807 30.9404 18.6807 28.1804Z" fill="#A259FF"></path>
+                  <path d="M18.6807 18.1804C18.6807 15.4204 20.8087 13.1804 23.4307 13.1804H28.1807V23.1804H23.4307C20.8087 23.1804 18.6807 20.9404 18.6807 18.1804Z" fill="#F24E1E"></path>
+                  <path d="M28.1807 13.1804H32.9307C35.5527 13.1804 37.6807 15.4204 37.6807 18.1804C37.6807 20.9404 35.5527 23.1804 32.9307 23.1804H28.1807V13.1804Z" fill="#FF7262"></path>
+                  <path d="M37.6807 28.1804C37.6807 30.9404 35.5527 33.1804 32.9307 33.1804C30.3087 33.1804 28.1807 30.9404 28.1807 28.1804C28.1807 25.4204 30.3087 23.1804 32.9307 23.1804C35.5527 23.1804 37.6807 25.4204 37.6807 28.1804Z" fill="#1ABCFE"></path>
+                </svg>
+              </span>
+            </div>
+            <p class="pko-a" style="--i:1">W ostatnich latach przeszedłem drogę od bycia grafikiem do projektowania interfejsów dla serwisów i aplikacji e-commerce.</p>
+            <p class="pko-a" style="--i:2">Szczególnie dobrze odnajduję się w udoskonalaniu istniejących usług, aby usunąć bariery konwersji i poprawić użyteczność.</p>
+            <p class="pko-a" style="--i:3">
+              Jestem obyty w pakiecie
+              <span class="pko-hl">Adobe Creative Suite</span>
+              oraz potrafię tworzyć makiety i prototypy w
+              <span class="pko-hl">Figmie</span>
+              i
+              <span class="pko-hl">Adobe XD</span>
+              .
+            </p>
+            <p class="pko-a" style="--i:4">
+              Nie jestem deweloperem, ale wdrażam landing page no-code w oparciu o
+              <span class="pko-hl">WordPress</span>
+              i
+              <span class="pko-hl">Elementor</span>
+              .
+            </p>
+            <p class="pko-a" style="--i:5">
+              Obecnie śledzę rozwój i możliwości, jakie daje AI, testując
+              <span class="pko-hl">Claude Code</span>
+              i
+              <span class="pko-hl">OpenBot</span>
+              .
+            </p>
+            <p class="pko-a" style="--i:6">Dlatego zachęcam do kontaktu.</p>
+            <a class="pko-btn pko-btn--wide pko-a" style="--i:7" href="/">
+              Zobacz portfolio
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3.33301 7.99996H12.6674M8.00021 12.6672L12.6674 7.99996L8.00021 3.33276" stroke="white" stroke-width="2" stroke-linecap="round"></path>
+              </svg>
+            </a>
+          </section>
+        </div>
+      </main>
+      <script is:inline>
+(function () {
+  var root = document.getElementById('pko');
+  if (!root || root.dataset.ready) return;
+  root.dataset.ready = '1';
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var step1 = document.getElementById('pko-step-1');
+  var step2 = document.getElementById('pko-step-2');
+  var next = document.getElementById('pko-next');
+
+  function show2(pushState) {
+    if (!step1 || step1.hidden) return;
+    step1.classList.add('pko-out');
+    var outMs = reduce ? 0 : 260 + 3 * 35;
+    setTimeout(function () {
+      step1.hidden = true;
+      step1.classList.remove('pko-out');
+      step2.hidden = false;
+      window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
+      cloud.intro();
+      var h = step2.querySelector('p');
+      if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
+    }, outMs);
+    if (pushState && history.pushState) history.pushState({ pko: 2 }, '', '#dlaczego');
+  }
+  function show1() {
+    if (step1 && step1.hidden) { step2.hidden = true; step1.hidden = false; }
+  }
+  next.addEventListener('click', function () { show2(true); });
+  window.addEventListener('popstate', function () { location.hash === '#dlaczego' ? show2(false) : show1(); });
+  if (location.hash === '#dlaczego') { step1.hidden = true; step2.hidden = false; }
+
+  /* ── Icon cloud: Bencho "Radial pop-out" logic, vanilla ──────────
+     One tween runs 0→1. Every icon reads its own late window of it and
+     eases it with a back-out curve, so each one shoots a touch past its
+     place on the ring and settles. Leaving gathers them back in reverse. */
+  var cloud = (function () {
+    var el = document.getElementById('pko-cloud');
+    var icons = Array.prototype.slice.call(el.querySelectorAll('.pko-icon'));
+    var W = 151, H = 165, CX = W / 2, CY = H / 2;
+    var TILT = [-7, 6, -4, 8, -5, 0];
+    var BACK = function (t) { var c = 1.55; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); };
+    var clamp = function (t) { return Math.max(0, Math.min(1, t)); };
+    var mix = function (a, b, t) { return a + (b - a) * t; };
+    var items = icons.map(function (n, i) {
+      var s = +n.dataset.s, x = +n.dataset.x, y = +n.dataset.y;
+      n.style.width = s + 'px'; n.style.height = s + 'px'; n.style.left = '0'; n.style.top = '0';
+      var ringDeg = n.dataset.ring === 'null' ? null : +n.dataset.ring;
+      var a = ringDeg == null ? 0 : ringDeg * Math.PI / 180;
+      var R = ringDeg == null ? 0 : 1;
+      return { n: n, s: s, x: x, y: y, ox: ringDeg == null ? x : CX - s / 2 + Math.cos(a) * 112 * R,
+               oy: ringDeg == null ? y : CY - 12 - s / 2 + Math.sin(a) * 88 * R, tilt: TILT[i] || 0, hub: ringDeg == null };
+    });
+    var open = false, p = 0, raf = 0, shift = 0;
+    function render(q0) {
+      var n = items.length;
+      items.forEach(function (it, i) {
+        var lag = (open ? i : n - 1 - i) / n * 0.4;
+        var local = clamp((q0 - (open ? lag : 0.4 - lag)) / 0.6);
+        var q = open ? BACK(local) : 1 - BACK(1 - local);
+        var x = mix(it.x, it.ox + shift, q), y = mix(it.y, it.oy, q);
+        var r = mix(0, it.tilt, q), sc = it.hub ? mix(1, 1.12, q) : mix(1, 1.08, q);
+        it.n.style.transform = 'translate(' + x + 'px,' + y + 'px) rotate(' + r + 'deg) scale(' + sc + ')';
+      });
+    }
+    function go(to) {
+      if (to === open) return;
+      open = to;
+      el.classList.toggle('is-open', open);
+      if (open) el.classList.add('was-opened');
+      /* Keep the ring on screen: on a phone the cloud sits near the left edge */
+      if (open) shift = Math.max(0, 12 - (el.getBoundingClientRect().left + Math.min.apply(null, items.map(function (it) { return it.ox; }))));
+      el.setAttribute('aria-expanded', open ? 'true' : 'false');
+      cancelAnimationFrame(raf);
+      var from = p, target = open ? 1 : 0;
+      if (reduce) { p = target; render(p); return; }
+      var ms = 640 * Math.abs(target - from), t0 = performance.now();
+      (function step(now) {
+        var t = Math.min(1, (now - t0) / Math.max(1, ms));
+        p = from + (target - from) * t; render(p);
+        if (t < 1) raf = requestAnimationFrame(step);
+      })(t0);
+    }
+    render(0);
+    el.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') go(true); });
+    el.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') go(false); });
+    var lastType = 'mouse';
+    el.addEventListener('pointerdown', function (e) { lastType = e.pointerType; });
+    el.addEventListener('click', function () { if (lastType === 'mouse') go(true); else go(!open); });
+    el.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(!open); } if (e.key === 'Escape') go(false); });
+    document.addEventListener('pointerdown', function (e) { if (open && !el.contains(e.target)) go(false); });
+    return {
+      /* Entrance: icons pop into the stack one after another */
+      intro: function () {
+        if (reduce) return;
+        items.forEach(function (it, i) {
+          it.n.animate([
+            { opacity: 0, transform: 'translate(' + (CX - it.s / 2) + 'px,' + (CY - it.s / 2) + 'px) scale(0.6)' },
+            { opacity: 1, transform: 'translate(' + it.x + 'px,' + it.y + 'px) scale(1)' }
+          ], { duration: 560, delay: 120 + i * 55, easing: 'cubic-bezier(0.34, 1.56, 0.64, 1)', fill: 'backwards' });
+        });
+      }
+    };
+  })();
+})();
+</script>
+    </div>
+  </div>
+  </div>
+</BaseLayout>
+
+<style is:global>
+
+
+</style>

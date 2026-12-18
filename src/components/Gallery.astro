@@ -1,0 +1,144 @@
+---
+/* Image gallery with a click-to-enlarge lightbox.
+   layout="masonry": columns of pictures at their own height. layout="justified": rows of equal height.
+   items: [{ src, full?, width, height, alt }]  (full = bigger file shown in the lightbox) */
+interface Item {
+  src: string;
+  full?: string;
+  width: number;
+  height: number;
+  alt?: string;
+}
+interface Props {
+  items: Item[];
+  layout?: 'masonry' | 'justified' | 'grid';
+  columns?: number;
+  columnsMobile?: number;
+  gap?: number;
+  gapMobile?: number;
+  rowHeight?: number;
+  rowHeightMobile?: number;
+  class?: string;
+}
+const {
+  items, layout = 'masonry', columns = 2, columnsMobile = 1, gap = 16, gapMobile = 10,
+  rowHeight = 200, rowHeightMobile = 150, class: className,
+} = Astro.props;
+const vars = `--g-cols:${columns};--g-cols-m:${columnsMobile};--g-gap:${gap}px;--g-gap-m:${gapMobile}px;--g-row:${rowHeight}px;--g-row-m:${rowHeightMobile}px`;
+---
+<div class:list={['gallery', `gallery--${layout}`, className]} style={vars} data-gallery>
+  {items.map((it) => (
+    <a
+      class="gallery__item"
+      href={it.full ?? it.src}
+      style={`--w:${it.width || 1};--h:${it.height || 1}`}
+      data-lightbox
+    >
+      <img src={it.src} alt={it.alt ?? ''} width={it.width || undefined} height={it.height || undefined} loading="lazy" decoding="async" />
+      <span class="gallery__overlay" aria-hidden="true"></span>
+    </a>
+  ))}
+  {layout === 'justified' && <span class="gallery__filler" aria-hidden="true"></span>}
+</div>
+
+<style>
+  .gallery { --g-g: var(--g-gap); width: 100%; }
+  .gallery__item {
+    position: relative; display: block; overflow: hidden; cursor: zoom-in;
+    border-radius: var(--image-border-radius, 0); border: var(--image-border-width, 0) solid var(--image-border-color, transparent);
+  }
+  .gallery__item img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform var(--image-transition-duration, 800ms); }
+  .gallery__overlay {
+    position: absolute; inset: 0; background: rgba(0, 0, 0, 0); transition: background-color var(--overlay-transition-duration, 800ms);
+  }
+  .gallery__item:hover .gallery__overlay, .gallery__item:focus-visible .gallery__overlay { background: var(--overlay-hover, rgba(0, 0, 0, .5)); }
+
+  /* masonry: CSS columns */
+  .gallery--masonry { column-count: var(--g-cols); column-gap: var(--g-g); }
+  .gallery--masonry .gallery__item { break-inside: avoid; margin-bottom: var(--g-g); aspect-ratio: var(--w) / var(--h); }
+
+  /* grid: equal cells */
+  .gallery--grid { display: grid; grid-template-columns: repeat(var(--g-cols), 1fr); gap: var(--g-g); }
+  .gallery--grid .gallery__item { aspect-ratio: 1; }
+
+  /* justified: each picture grows in proportion to its width/height */
+  .gallery--justified { display: flex; flex-wrap: wrap; gap: var(--g-g); }
+  .gallery--justified .gallery__item {
+    flex-grow: calc(var(--w) / var(--h) * 100); flex-basis: calc(var(--w) / var(--h) * var(--g-row));
+    aspect-ratio: var(--w) / var(--h); height: auto;
+  }
+  .gallery__filler { flex-grow: 1000; }
+
+  @media (max-width: 767px) {
+    .gallery { --g-g: var(--g-gap-m); }
+    .gallery--masonry { column-count: var(--g-cols-m); }
+    .gallery--grid { grid-template-columns: repeat(var(--g-cols-m), 1fr); }
+    .gallery--justified .gallery__item { flex-basis: calc(var(--w) / var(--h) * var(--g-row-m)); }
+  }
+
+  :global(.lightbox) {
+    width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0;
+    background: rgba(0, 0, 0, .92); display: none; align-items: center; justify-content: center;
+  }
+  :global(.lightbox[open]) { display: flex; }
+  :global(.lightbox img) { max-width: 92vw; max-height: 88dvh; width: auto; height: auto; object-fit: contain; }
+  :global(.lightbox button) {
+    position: absolute; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0;
+    border: 0; border-radius: 50%; background: rgba(255, 255, 255, .1); color: #fff; font-size: 22px; line-height: 1;
+  }
+  :global(.lightbox button:hover) { background: rgba(255, 255, 255, .2); }
+  :global(.lightbox .lb-close) { top: 16px; right: 16px; }
+  :global(.lightbox .lb-prev) { left: 16px; top: 50%; translate: 0 -50%; }
+  :global(.lightbox .lb-next) { right: 16px; top: 50%; translate: 0 -50%; }
+</style>
+
+<script>
+  // One lightbox for every gallery on the page. Arrow keys / buttons move within the same gallery.
+  let box: HTMLDialogElement | null = null;
+  let list: HTMLAnchorElement[] = [];
+  let index = 0;
+
+  function ensureBox() {
+    if (box) return box;
+    box = document.createElement('dialog');
+    box.className = 'lightbox';
+    box.setAttribute('aria-label', 'Image viewer');
+    box.innerHTML =
+      '<img alt="">' +
+      '<button class="lb-prev" type="button" aria-label="Previous image">‹</button>' +
+      '<button class="lb-next" type="button" aria-label="Next image">›</button>' +
+      '<button class="lb-close" type="button" aria-label="Close">×</button>';
+    document.body.appendChild(box);
+    box.querySelector('.lb-close')!.addEventListener('click', () => box!.close());
+    box.querySelector('.lb-prev')!.addEventListener('click', () => show(index - 1));
+    box.querySelector('.lb-next')!.addEventListener('click', () => show(index + 1));
+    box.addEventListener('click', (e) => { if (e.target === box) box!.close(); });
+    box.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') show(index - 1);
+      if (e.key === 'ArrowRight') show(index + 1);
+    });
+    return box;
+  }
+
+  function show(i: number) {
+    index = (i + list.length) % list.length;
+    const a = list[index];
+    const img = box!.querySelector('img')!;
+    img.src = a.href;
+    img.alt = a.querySelector('img')?.alt ?? '';
+    const many = list.length > 1;
+    (box!.querySelector('.lb-prev') as HTMLElement).hidden = !many;
+    (box!.querySelector('.lb-next') as HTMLElement).hidden = !many;
+  }
+
+  document.addEventListener('click', (e) => {
+    const a = (e.target as Element).closest?.('a[data-lightbox]') as HTMLAnchorElement | null;
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    const gallery = a.closest('[data-gallery]');
+    list = gallery ? Array.from(gallery.querySelectorAll<HTMLAnchorElement>('a[data-lightbox]')) : [a];
+    ensureBox();
+    show(list.indexOf(a));
+    box!.showModal();
+  });
+</script>

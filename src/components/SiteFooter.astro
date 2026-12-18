@@ -1,0 +1,40 @@
+---
+/* Dark footer: "Let's work together", one line of text, a button that opens the contact pop-up, copyright. */
+import site from '../data/site.json';
+
+interface Props {
+  tagline?: string;
+  /** Project pages set the text line in Funnel Sans, the homepage in Funnel Display. */
+  sans?: boolean;
+}
+const { tagline = "Have a project in mind? Let's talk.", sans = false } = Astro.props;
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <h2 class="site-footer__title">{site.footer.heading}</h2>
+  <p class:list={["site-footer__text", { "is-sans": sans }]}>{tagline}</p>
+  <a class="site-footer__btn" href="/contact/">{site.footer.button}</a>
+  <p class="site-footer__copy">© {year} {site.name}</p>
+</footer>
+
+<style>
+  .site-footer {
+    display: flex; flex-direction: column; gap: 12px; align-items: center;
+    padding: 64px 24px; background: #111111; font-family: var(--font-funnel);
+  }
+  .site-footer__title { margin: 0; font-size: 32px; font-weight: 500; color: #fff; text-align: center; }
+  .site-footer__text { margin: 0; font-size: 16px; color: #ccc; text-align: center; }
+  .site-footer__text.is-sans { font-family: "Funnel Sans", sans-serif; }
+  .site-footer__btn {
+    margin-block-start: 8px; padding: 12px 28px; border-radius: 999px; background: #fff; color: #111;
+    font-weight: 600; font-size: 15px; text-decoration: none;
+    transition: background-color 150ms, transform 160ms; transition-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .site-footer__btn:hover, .site-footer__btn:focus-visible { background: #e6e6e6; }
+  .site-footer__btn:active { transform: scale(.97); }
+  .site-footer__copy { margin: 24px 0 0; font-size: 13px; color: #888; text-align: center; }
+  @media (max-width: 767px) {
+    .site-footer { padding: 48px 16px; }
+    .site-footer__title { font-size: 24px; }
+  }
+</style>

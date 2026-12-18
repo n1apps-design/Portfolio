@@ -1,0 +1,85 @@
+---
+/* Homepage "Selected work": heading, category filter and a sideways-scrolling row of project cards.
+   With a mouse, the cursor becomes a small liquid-glass bubble and the row can be dragged (src/scripts/work-carousel.js).
+   Cards come from src/content/projects, sorted by "order". */
+import { getCollection } from 'astro:content';
+import ProjectCard from './ProjectCard.astro';
+
+interface Props {
+  heading?: string;
+}
+const { heading = 'Selected work' } = Astro.props;
+const projects = (await getCollection('projects', ({ data }) => !data.draft)).sort((a, b) => a.data.order - b.data.order);
+const filters = ['All', 'Mobile', 'Print', 'UX/UI', 'Web'];
+---
+<section class="work" id="work">
+  <h2 class="work__title">{heading}</h2>
+  <div class="work__filter" role="group" aria-label="Filter projects">
+    {filters.map((f) => (
+      <button class="work__filter-item" type="button" data-filter={f} aria-pressed={f === 'All' ? 'true' : 'false'}>{f}</button>
+    ))}
+  </div>
+  <div class="work__track" data-work-track>
+    {projects.map((p) => (
+      <ProjectCard href={`/portfolio/${p.id}/`} title={p.data.title} blurb={p.data.blurb} cover={p.data.cover} coverAlt={p.data.coverAlt} categories={p.data.categories} />
+    ))}
+  </div>
+</section>
+
+<style>
+  .work {
+    display: flex; flex-direction: column; gap: 40px; align-items: center;
+    padding: 340px 24px 96px; overflow-x: clip;
+  }
+  .work__title { width: 100%; max-width: 64rem; margin: 0; font-family: var(--font-funnel); font-weight: 500; font-size: 40px; color: #111; }
+  .work__filter { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 8px; width: 100%; max-width: 64rem; }
+  .work__filter-item {
+    font-family: "Funnel Display", sans-serif; font-size: 15px; font-weight: 400; line-height: 1.2; color: #111;
+    background: #fff; border: 1px solid #ddd; border-radius: 999px; padding: 10px 20px;
+    transition: background-color .2s, color .2s, border-color .2s;
+  }
+  .work__filter-item:hover { background: #f1f1f1; }
+  .work__filter-item[aria-pressed="true"] { background: #111; color: #fff; border-color: #111; }
+
+  /* the row of cards: full width, first card lined up with the heading */
+  .work__track {
+    align-self: stretch; margin: -24px -24px 0; display: flex; flex-wrap: nowrap; gap: 24px;
+    overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+    padding: 24px 24px 24px max(24px, calc((100% - 64rem) / 2));
+    scroll-padding-left: max(24px, calc((100% - 64rem) / 2));
+    scrollbar-width: none;
+  }
+  .work__track::-webkit-scrollbar { display: none; height: 0; }
+  .work__track > :global(.pf-item) { flex: 0 0 calc((min(100vw - 48px, 64rem) - 48px) / 3); scroll-snap-align: start; }
+  .work__track > :global(.pf-item[hidden]) { display: none; }
+  .work__track:global(.is-dragging) { scroll-snap-type: none; user-select: none; }
+  @media (hover: hover) and (pointer: fine) {
+    .work__track, .work__track :global(*) { cursor: none !important; }
+  }
+
+  @media (max-width: 1024px) {
+    .work__track > :global(.pf-item) { flex-basis: calc((100vw - 72px) / 2.3); }
+  }
+  @media (max-width: 767px) {
+    .work { padding: 347px 16px 56px; gap: 24px; }
+    .work__title { font-size: 28px; }
+    .work__track { margin-inline: -16px; gap: 16px; padding-left: 16px; padding-right: 16px; scroll-padding-left: 16px; }
+    .work__track > :global(.pf-item) { flex-basis: calc((100vw - 48px) / 1.2); }
+  }
+
+  /* glass cursor (canvas from work-carousel.js) */
+  :global(.iw-glass), :global(.iw-drag-cursor) {
+    position: fixed; left: 0; top: 0; z-index: 9999; pointer-events: none; opacity: 0;
+    will-change: transform; transition: opacity 160ms ease-out;
+  }
+  :global(.iw-glass.is-visible), :global(.iw-drag-cursor.is-visible) { opacity: 1; }
+  :global(.iw-drag-cursor) {
+    width: 80px; height: 80px; margin: -40px 0 0 -40px; border-radius: 50%; background: transparent;
+    -webkit-backdrop-filter: saturate(1.1) brightness(1.03); backdrop-filter: saturate(1.1) brightness(1.03);
+    box-shadow: inset 1px 1.4px .6px -.4px rgba(255, 255, 255, .95), inset -1px -1.4px .6px -.4px rgba(255, 255, 255, .4),
+      inset .6px 0 .4px -.2px rgba(255, 70, 70, .22), inset -.6px 0 .4px -.2px rgba(70, 130, 255, .24),
+      inset 0 0 0 .5px rgba(255, 255, 255, .35), 0 9px 20px -6px rgba(0, 0, 0, .14), 0 1px 3px rgba(0, 0, 0, .06);
+  }
+</style>
+
+<script src="../scripts/work-carousel.js"></script>

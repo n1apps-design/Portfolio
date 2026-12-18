@@ -1,0 +1,12 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import WorkCarousel from '../components/WorkCarousel.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import site from '../data/site.json';
+---
+<BaseLayout title={site.name} bodyClass="home">
+  <main>
+    <WorkCarousel heading="Selected work" />
+  </main>
+  <SiteFooter tagline="Have a project in mind? Let's talk." />
+</BaseLayout>

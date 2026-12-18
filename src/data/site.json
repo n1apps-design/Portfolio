@@ -1,0 +1,25 @@
+{
+  "name": "Ireneusz Wołochowicz",
+  "nickname": "UX_Neusz",
+  "roles": ["UX/UI", "Digital Designer", "No-Code Dev"],
+  "place": "🇵🇱 Warsaw, Poland",
+  "email": "ireneusz.wolochowicz@proton.me",
+  "portrait": "/media/2026/11/ireneusz-wolochowicz-portrait.jpg",
+  "portraitAlt": "Portrait of Ireneusz Wołochowicz",
+  "social": {
+    "linkedin": "https://www.linkedin.com/in/ireneusz-wolochowicz/",
+    "x": "https://x.com/UX_Neusz"
+  },
+  "description": "Portfolio of Ireneusz Wołochowicz, UX/UI and digital designer in Warsaw, Poland.",
+  "footer": {
+    "heading": "Let's work together",
+    "button": "Contact me"
+  },
+  "contactForm": {
+    "heading": "Let's work together",
+    "intro": "Tell me a little about your project and I'll get back to you.",
+    "success": "Thanks — your message is on its way. I'll reply soon.",
+    "error": "Something went wrong. Please try again, or email me directly.",
+    "subject": "New message from the portfolio site"
+  }
+}
