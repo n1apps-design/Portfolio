@@ -33,8 +33,8 @@ document.addEventListener('click', (e) => {
 });
 
 /* Send the form without leaving the page.
-   Default (no endpoint set): Netlify Forms, posted to "/" as a normal form submission.
-   With PUBLIC_FORM_ENDPOINT set: sent as JSON to that service (Web3Forms, Formspree...). */
+   Sent as JSON to the form's data-endpoint: /api/contact (the site's Cloudflare Worker, worker/index.js)
+   unless PUBLIC_FORM_ENDPOINT points it at another service (Web3Forms, Formspree...). */
 document.querySelectorAll('[data-contact-form]').forEach((form) => {
   const ok = form.querySelector('.cf__msg--success');
   const err = form.querySelector('.cf__msg--error');
@@ -49,25 +49,15 @@ document.querySelectorAll('[data-contact-form]').forEach((form) => {
     const { endpoint, accessKey } = form.dataset;
     submit.disabled = true;
     try {
-      let res;
-      if (endpoint) {
-        const data = Object.fromEntries(fd);
-        delete data['form-name'];
-        delete data['bot-field'];
-        res = await fetch(endpoint, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({ ...(accessKey ? { access_key: accessKey } : {}), from_name: data.name, replyto: data.email, ...data }),
-        });
-        const json = await res.json().catch(() => ({}));
-        if (json.success === false) throw new Error(json.message);
-      } else {
-        res = await fetch('/', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-          body: new URLSearchParams(fd).toString(),
-        });
-      }
+      const data = Object.fromEntries(fd);
+      delete data['bot-field'];
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ ...(accessKey ? { access_key: accessKey } : {}), from_name: data.name, replyto: data.email, ...data }),
+      });
+      const json = await res.json().catch(() => ({}));
+      if (json.success === false) throw new Error(json.message);
       if (!res.ok) throw new Error(String(res.status));
       form.reset();
       ok.hidden = false;
