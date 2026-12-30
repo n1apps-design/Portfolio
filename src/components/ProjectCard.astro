@@ -11,7 +11,7 @@ interface Props {
 const { href, title, blurb, cover, coverAlt = '', categories } = Astro.props;
 ---
 <div class="pf-item" data-categories={categories.join('|')}>
-  <a class="pf-card" href={href}>
+  <a class="pf-card" href={href} data-umami-event="Open project" data-umami-event-project={title} data-umami-event-from="homepage carousel">
     <img class="pf-card-image" src={cover} alt={coverAlt} width="1024" height="683" loading="lazy" decoding="async" draggable="false" />
     <div class="pf-card-body">
       <h3 class="pf-card-title">{title}</h3>

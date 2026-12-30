@@ -17,9 +17,9 @@ import ContactForm from './ContactForm.astro';
       <p class="cp__name">{site.name}</p>
       <p class="cp__role">{site.roles.slice(0, 2).join(' · ')} · {site.place.replace(/^\S+\s/, '')}</p>
       <div class="cp__actions">
-        <button class="cp__copy" type="button" data-copy-email={site.email}><span>Copy email</span></button>
-        <a class="cp__icon cp__icon--linkedin" href={site.social.linkedin} target="_blank" rel="noopener noreferrer"><span class="visually-hidden">LinkedIn</span></a>
-        <a class="cp__icon cp__icon--x" href={site.social.x} target="_blank" rel="noopener noreferrer"><span class="visually-hidden">X (Twitter)</span></a>
+        <button class="cp__copy" type="button" data-copy-email={site.email} data-umami-event="Copy email" data-umami-event-from="contact pop-up"><span>Copy email</span></button>
+        <a class="cp__icon cp__icon--linkedin" href={site.social.linkedin} target="_blank" rel="noopener noreferrer" data-umami-event="LinkedIn" data-umami-event-from="contact pop-up"><span class="visually-hidden">LinkedIn</span></a>
+        <a class="cp__icon cp__icon--x" href={site.social.x} target="_blank" rel="noopener noreferrer" data-umami-event="X" data-umami-event-from="contact pop-up"><span class="visually-hidden">X (Twitter)</span></a>
       </div>
     </div>
   </div>

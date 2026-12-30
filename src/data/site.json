@@ -10,6 +10,9 @@
     "linkedin": "https://www.linkedin.com/in/ireneusz-wolochowicz/",
     "x": "https://x.com/UX_Neusz"
   },
+  "analytics": {
+    "umamiWebsiteId": ""
+  },
   "description": "Portfolio of Ireneusz Wołochowicz, UX/UI and digital designer in Warsaw, Poland.",
   "footer": {
     "heading": "Let's work together",

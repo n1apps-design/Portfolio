@@ -17,6 +17,9 @@ const { title, description = site.description, bodyClass = '', image = site.port
 const fullTitle = title === site.name ? title : `${title} – ${site.name}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(image, Astro.site);
+// Umami analytics (cloud.umami.is): paste the website ID into site.json → analytics.umamiWebsiteId.
+// Only added to the built site, so visits while running npm run dev are not counted.
+const umamiId = import.meta.env.PROD ? site.analytics?.umamiWebsiteId : '';
 const showHeader = !bodyClass.split(' ').includes('no-header');
 ---
 <!doctype html>
@@ -36,6 +39,7 @@ const showHeader = !bodyClass.split(' ').includes('no-header');
     <meta property="og:image" content={ogImage} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@UX_Neusz" />
+    {umamiId && <script is:inline defer src="https://cloud.umami.is/script.js" data-website-id={umamiId}></script>}
     <slot name="head" />
   </head>
   <body class={bodyClass}>

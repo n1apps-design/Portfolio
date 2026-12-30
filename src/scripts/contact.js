@@ -1,5 +1,8 @@
 /* Contact pop-up (ContactPopup.astro) and contact form (ContactForm.astro). */
 
+/* Umami analytics event (does nothing when Umami isn't loaded, e.g. in npm run dev). */
+const track = (name, data) => { try { window.umami?.track(name, data); } catch {} };
+
 const popup = document.getElementById('contact-popup');
 
 /* Links to /contact/ open the pop-up instead of leaving the page. Ctrl/Cmd-click still opens a tab. */
@@ -9,6 +12,7 @@ document.addEventListener('click', (e) => {
   if (!trigger || location.pathname.replace(/\/$/, '') === '/contact') return;
   e.preventDefault();
   popup.showModal();
+  track('Open contact', { page: location.pathname });
 });
 
 /* Click on the dark backdrop closes it. */
@@ -71,8 +75,10 @@ document.querySelectorAll('[data-contact-form]').forEach((form) => {
       if (!res.ok) throw new Error(String(res.status));
       form.reset();
       ok.hidden = false;
+      track('Contact form sent', { page: location.pathname });
     } catch (error) {
       err.hidden = false;
+      track('Contact form error', { page: location.pathname });
     } finally {
       submit.disabled = false;
     }

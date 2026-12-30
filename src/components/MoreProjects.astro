@@ -15,7 +15,7 @@ const items = projects.map((id) => all.find((p) => p.id === id)).filter((p) => p
   <p class="more__label">{heading}</p>
   <div class="more__grid">
     {items.map((p) => (
-      <a class="more__item" href={`/portfolio/${p.id}/`}>
+      <a class="more__item" href={`/portfolio/${p.id}/`} data-umami-event="Open project" data-umami-event-project={p.data.title} data-umami-event-from="more projects">
         <div class="more__media">
           <img src={p.data.cover} alt={p.data.coverAlt} loading="lazy" decoding="async" />
         </div>
