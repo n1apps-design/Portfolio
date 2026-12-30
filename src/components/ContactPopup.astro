@@ -1,7 +1,7 @@
 ---
 /* Contact pop-up. Opens from any link to /contact/ (or any element with data-contact-open).
-   The form posts to PUBLIC_FORM_ENDPOINT (Web3Forms by default). Without an access key it falls back to
-   opening the visitor's mail app with the message filled in. Texts are in src/data/site.json. */
+   The form (ContactForm.astro) is emailed to you by the site's Cloudflare Worker, see worker/index.js.
+   Texts are in src/data/site.json. */
 import site from '../data/site.json';
 import ContactForm from './ContactForm.astro';
 ---

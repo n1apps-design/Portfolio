@@ -1,18 +1,16 @@
 ---
 /* The contact form, used in the pop-up and on /contact/.
-   Default: Netlify Forms. Netlify finds this form in the built HTML (data-netlify) and keeps the messages in
-   the Netlify dashboard → Forms, where you can switch on email notifications.
+   Default: sent to /api/contact, the site's own Cloudflare Worker (worker/index.js), which emails it to you.
    To use another service instead, set PUBLIC_FORM_ENDPOINT (and PUBLIC_FORM_ACCESS_KEY if it needs one),
    see .env.example: the form is then sent as JSON to that address. */
 import site from '../data/site.json';
 
-const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT || '';
+const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT || '/api/contact';
 const accessKey = import.meta.env.PUBLIC_FORM_ACCESS_KEY || '';
 const id = Astro.props.id ?? 'p';
 ---
-<form class="cf" name="contact" method="POST" action="/contact/thanks/" data-netlify="true" netlify-honeypot="bot-field"
+<form class="cf" name="contact" method="POST" action={endpoint}
   data-contact-form data-endpoint={endpoint} data-access-key={accessKey} data-subject={site.contactForm.subject} novalidate>
-  <input type="hidden" name="form-name" value="contact" />
   <input type="hidden" name="subject" value={site.contactForm.subject} />
   <label class="cf__label" for={`cf-name-${id}`}>Name</label>
   <input class="cf__input" id={`cf-name-${id}`} name="name" type="text" autocomplete="name" required />
