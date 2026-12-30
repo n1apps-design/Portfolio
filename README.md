@@ -44,6 +44,26 @@ Pages are plain Astro files: HTML elements with a class each, and the styles for
 `<style>` block at the bottom of the same file. Shared parts (header, footer, pop-up, cards) are components
 in `src/components/` and take their text from `src/data/site.json` or `src/content/projects/`.
 
+## Analytics (Umami)
+
+The site uses [Umami Cloud](https://cloud.umami.is) (no cookies, no consent banner needed). To switch it on,
+paste the website ID from Umami (Settings → Websites → Edit) into `src/data/site.json` →
+`analytics.umamiWebsiteId` and publish. Leave it empty to switch analytics off. The script is only added to
+the built site, so `npm run dev` visits are not counted.
+
+Events recorded (Umami → Events, details under Properties):
+
+| Event | When | Properties |
+| --- | --- | --- |
+| Open project | a project card is clicked | `project`, `from` (homepage carousel, header, more projects) |
+| Open contact | the contact pop-up opens | `page` |
+| Contact form sent / Contact form error | the form is sent, or sending fails | `page` |
+| Copy email | a Copy email button is clicked | `from` (header, contact pop-up) |
+| LinkedIn / X | a social link is clicked | `from` (header, contact pop-up) |
+
+To track another link or button, give it `data-umami-event="Name"` (and `data-umami-event-<key>="value"` for
+details).
+
 ## Contact form
 
 The form uses **Netlify Forms** (form name `contact`). Messages appear in the Netlify dashboard under
